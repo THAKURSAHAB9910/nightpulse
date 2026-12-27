@@ -3,7 +3,8 @@
 **Experimentation-led profitability, unit-economics, and operational intelligence for Zippto's 10-minute late-night grocery launch.**
 
 **Live Interactive App:** [https://nightpulse.streamlit.app/](https://nightpulse.streamlit.app/) *(Public — opens without login)*  
-**GitHub Repository:** [https://github.com/THAKURSAHAB9910/nightpulse](https://github.com/THAKURSAHAB9910/nightpulse)
+**GitHub Repository:** [https://github.com/THAKURSAHAB9910/nightpulse](https://github.com/THAKURSAHAB9910/nightpulse)  
+**Executive PDF Report (incl. 1-Page CFO Memo):** [NightPulse_CFO_Report_Vishesh_Tomar.pdf](https://github.com/THAKURSAHAB9910/nightpulse/blob/main/reports/NightPulse_CFO_Report_Vishesh_Tomar.pdf)
 
 > **Three-Line Competition Summary:**  
 > NightPulse audits 340,249 Zippto order rows across 16 weeks (316,981 cleaned delivered orders) in DuckDB and SQL to separate genuine late-night demand (16.89% post-launch share) from unprofitable subsidy growth (−₹24.36/order night CM vs +₹94.88 day). Analyzing the 42,000-user randomized experiment proves free delivery lifted 8-week night orders +14.85% without day cannibalization, but its lift decayed to −0.03% by Week 16 while cutting variable margin per user by −33.13%. NightPulse pairs these verified findings with a four-city opportunity matrix, NightShift scenario simulator, and tool-grounded AI research assistant to prescribe a profitable turnaround (+₹591,954 8-week night CM under ₹25 pricing and Tier-2 hub consolidation).
@@ -17,7 +18,7 @@
 
 1. **Night Operations Lose Money Today (−₹24.36/order primary; −₹34.44/order 1P sensitivity):** Variable margin before dark-store rent is positive (+₹45.87/order), but `₹2,060,800` in fixed night store costs (`16 stores × 56 nights × ₹2,300`) adds `₹70.23/order`.
 2. **Free Delivery Failed on Profit and Habit:** RCT lift spiked `+36.57%` in Week 9 and converged to `−0.03%` (`p = 0.994`) by Week 16, destroying `−₹12.73/user` (`−33.13%`) in variable contribution.
-3. **Geography Separates Winners from Bleeders:** At Control's `₹25` delivery fee, **Bengaluru** (`44.95` orders/store-night vs `39.1` break-even) turns profitable (`+₹4.88/order`) and **Mumbai** (`40.06/night`) nears break-even (`−₹3.71/order`), whereas **Hyderabad (`−₹54.67/order`)** and **Gurugram (`−₹53.49/order`)** require hub consolidation.
+3. **Geography Separates Winners from Bleeders:** At Control's `₹25` delivery fee, **Bengaluru** (`44.96` orders/store-night vs `39.1` break-even) turns profitable (`+₹4.88/order`) and **Mumbai** (`40.06/night`) nears break-even (`−₹3.71/order`), whereas **Hyderabad (`−₹54.67/order`)** and **Gurugram (`−₹53.49/order`)** require hub consolidation.
 
 ---
 
@@ -83,6 +84,7 @@ streamlit run app.py
 - **SQL Pipeline & Queries:** [`sql/01_clean_pipeline.sql`](sql/01_clean_pipeline.sql), [`sql/02_answer_12_questions.sql`](sql/02_answer_12_questions.sql)
 - **Analytical Core:** `src/nightpulse/` (`pipeline.py`, `questions.py`, `financials.py`, `experiment.py`, `cities.py`, `customers.py`, `operations.py`, `simulator.py`, `ai_assistant.py`)
 - **Governance & Executive Reports:**
+  - [`reports/NightPulse_CFO_Report_Vishesh_Tomar.pdf`](reports/NightPulse_CFO_Report_Vishesh_Tomar.pdf) *(Public PDF — Page 1 CFO Memo + Full 12-Question Report)*
   - [`docs/CFO_REPORT.md`](docs/CFO_REPORT.md)
   - [`docs/FEASIBILITY_AND_METHODOLOGY_REPORT.md`](docs/FEASIBILITY_AND_METHODOLOGY_REPORT.md)
   - [`docs/DATA_QUALITY_REPORT.md`](docs/DATA_QUALITY_REPORT.md)
