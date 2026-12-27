@@ -41,6 +41,13 @@ def inject_theme_css() -> None:
                 radial-gradient(ellipse 68% 42% at 15% 0%, rgba(168, 85, 247, 0.16), transparent 65%),
                 radial-gradient(ellipse 52% 35% at 88% 8%, rgba(45, 212, 191, 0.09), transparent 60%);
         }}
+        .stMainBlockContainer,
+        [data-testid="stMainBlockContainer"],
+        [data-testid="stAppViewBlockContainer"] {{
+            max-width: 100% !important;
+            padding-left: 2.2rem !important;
+            padding-right: 2.2rem !important;
+        }}
         section[data-testid="stSidebar"] {{
             background-color: {PALETTE['surface']};
             border-right: 1px solid {PALETTE['border']};
@@ -370,6 +377,12 @@ def inject_theme_css() -> None:
             50% {{ transform: scale(1.22); opacity: 1; }}
         }}
         @media (max-width: 768px) {{
+            .stMainBlockContainer,
+            [data-testid="stMainBlockContainer"],
+            [data-testid="stAppViewBlockContainer"] {{
+                padding-left: 0.9rem !important;
+                padding-right: 0.9rem !important;
+            }}
             .np-illo-card {{
                 padding: 0.3rem 0.35rem;
             }}
@@ -409,27 +422,29 @@ def render_kpi_card(label: str, value: str, subtext: str, accent: str | None = N
     )
 
 
-def style_plotly_fig(fig: go.Figure, title: str = "", height: int = 390) -> go.Figure:
+def style_plotly_fig(fig: go.Figure, title: str = "", height: int = 410) -> go.Figure:
     """Apply consistent NightPulse Midnight Purple highlighted diagram styling to any Plotly figure."""
     fig.update_layout(
         title=dict(
             text=f"<b>{title}</b>" if title else "",
-            font=dict(family="Space Grotesk, sans-serif", size=16, color=PALETTE["ink"]),
+            font=dict(family="Space Grotesk, sans-serif", size=15, color=PALETTE["ink"]),
             x=0.01,
             xanchor="left",
+            y=0.97,
+            yanchor="top",
         ),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(21, 15, 38, 0.88)",
         font=dict(family="Inter, sans-serif", size=12, color=PALETTE["muted"]),
         height=height,
-        margin=dict(l=54, r=46, t=82 if title else 38, b=50),
+        margin=dict(l=56, r=60, t=102 if title else 44, b=52),
         legend=dict(
             orientation="h",
             yanchor="bottom",
             y=1.02,
             xanchor="left",
             x=0.0,
-            bgcolor="rgba(29, 21, 53, 0.75)",
+            bgcolor="rgba(29, 21, 53, 0.78)",
             bordercolor="rgba(167, 139, 250, 0.35)",
             borderwidth=1,
             font=dict(color=PALETTE["ink"], size=11),

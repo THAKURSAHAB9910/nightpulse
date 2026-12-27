@@ -498,14 +498,17 @@ def render_evidence_illustration() -> None:
 def render_timeline_ribbon() -> None:
     """Animated 16-week trend timeline strip placed above the weekly trajectory chart."""
     svg = (
-        f'<svg viewBox="0 0 1120 52" xmlns="http://www.w3.org/2000/svg">'
-        f'<line x1="36" y1="28" x2="1084" y2="28" stroke="{MD["border"]}" stroke-width="2" class="np-route-flow"/>'
-        f'<circle cx="110" cy="28" r="5" fill="{MD["blue"]}" class="np-beacon-pulse"/><text x="124" y="24" fill="{MD["cloud"]}" font-size="9.5" class="np-mono-svg">W1–W8 PRE-LAUNCH (3 Aug–27 Sep)</text>'
-        f'<text x="124" y="41" fill="{MD["muted"]}" font-size="13" class="np-hand">Day only · 2,558 orders/day · ₹577 AOV</text>'
-        f'<circle cx="520" cy="28" r="6" fill="{MD["orange"]}" class="np-node-pop"/><text x="534" y="24" fill="{MD["orange"]}" font-size="9.5" font-weight="bold" class="np-mono-svg">W9 LAUNCH (28 Sep 00:00 IST)</text>'
-        f'<text x="534" y="41" fill="{MD["lime"]}" font-size="13" class="np-hand">16 night stores + 42k RCT (+36.6% W9 spike)</text>'
-        f'<circle cx="890" cy="28" r="5" fill="{MD["teal"]}" class="np-beacon-pulse-alt"/><text x="904" y="24" fill="{MD["teal"]}" font-size="9.5" class="np-mono-svg">W16 END (22 Nov)</text>'
-        f'<text x="904" y="41" fill="{MD["orange"]}" font-size="13" class="np-hand">RCT lift fades to −0.03%</text>'
+        f'<svg viewBox="0 0 960 64" xmlns="http://www.w3.org/2000/svg">'
+        f'<line x1="28" y1="34" x2="932" y2="34" stroke="{MD["border"]}" stroke-width="2" class="np-route-flow"/>'
+        f'<circle cx="72" cy="34" r="5.5" fill="{MD["blue"]}" class="np-beacon-pulse"/>'
+        f'<text x="86" y="25" fill="{MD["cloud"]}" font-size="10.5" class="np-mono-svg">W1–W8 PRE-LAUNCH (3 Aug–27 Sep)</text>'
+        f'<text x="86" y="49" fill="{MD["muted"]}" font-size="15" class="np-hand">Day only · 2,558 orders/day · ₹577 AOV</text>'
+        f'<circle cx="430" cy="34" r="6.5" fill="{MD["orange"]}" class="np-node-pop"/>'
+        f'<text x="446" y="25" fill="{MD["orange"]}" font-size="10.5" font-weight="bold" class="np-mono-svg">W9 LAUNCH (28 Sep 00:00 IST)</text>'
+        f'<text x="446" y="49" fill="{MD["lime"]}" font-size="15" class="np-hand">16 night stores + 42k RCT (+36.6% spike)</text>'
+        f'<circle cx="748" cy="34" r="5.5" fill="{MD["teal"]}" class="np-beacon-pulse-alt"/>'
+        f'<text x="764" y="25" fill="{MD["teal"]}" font-size="10.5" class="np-mono-svg">W16 END (22 Nov)</text>'
+        f'<text x="764" y="49" fill="{MD["orange"]}" font-size="15" class="np-hand">RCT lift fades to −0.03%</text>'
         f'</svg>'
     )
     _render_svg_card(svg, "Animated 16-week timeline annotation highlighting W1-W8 pre-launch, W9 midnight launch, and W16 RCT fade", card_cls="np-micro-card")

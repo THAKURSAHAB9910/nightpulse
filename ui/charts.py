@@ -61,7 +61,7 @@ def chart_weekly_orders_and_margin(weekly_df: pd.DataFrame) -> go.Figure:
         line_dash="dash",
         line_color=PALETTE["lime"],
         line_width=2,
-        annotation_text="Night Launch (W9) • 16.89% Share",
+        annotation_text="Night Launch (W9)",
         annotation_position="top left",
         annotation_font=dict(color=PALETTE["lime"], size=11),
         annotation_bgcolor="rgba(21, 15, 38, 0.88)",
@@ -69,10 +69,10 @@ def chart_weekly_orders_and_margin(weekly_df: pd.DataFrame) -> go.Figure:
         annotation_borderwidth=1,
     )
     fig.update_layout(barmode="stack")
-    fig.update_xaxes(title_text="Week Number (W1 = 3 Aug 2026, W9 = 28 Sep Launch)", dtick=1)
+    fig.update_xaxes(title_text="Week (W1 = 3 Aug, W9 = 28 Sep Launch)", dtick=1, range=[0.4, 16.6])
     fig.update_yaxes(title_text="Delivered Orders", secondary_y=False)
-    fig.update_yaxes(title_text="Night CM / Order (₹)", secondary_y=True, gridcolor="rgba(0,0,0,0)")
-    return style_plotly_fig(fig, "16-Week Orders & Night CM Trajectory", height=400)
+    fig.update_yaxes(title_text="Night CM (₹)", secondary_y=True, gridcolor="rgba(0,0,0,0)")
+    return style_plotly_fig(fig, "16-Week Orders & Night CM Trajectory", height=420)
 
 
 def chart_cm_waterfall(waterfall_df: pd.DataFrame, per_order: bool = True, title: str = "") -> go.Figure:
@@ -154,8 +154,8 @@ def chart_experiment_lift_and_decay(weekly_df: pd.DataFrame) -> go.Figure:
         fig.add_annotation(
             x=float(x.iloc[0]),
             y=float(y.iloc[0]),
-            ax=82,
-            ay=-14,
+            ax=95,
+            ay=-24,
             text=f"Launch Spike: +{y.iloc[0]:.1f}%",
             showarrow=True,
             arrowhead=2,
@@ -176,9 +176,9 @@ def chart_experiment_lift_and_decay(weekly_df: pd.DataFrame) -> go.Figure:
     fig.update_xaxes(title_text="Weeks Since Launch (Week 1 = 28 Sep, Week 8 = 16 Nov)", dtick=1)
     fig.update_yaxes(
         title_text="Free-Delivery Lift (%)",
-        range=[min(float(low.min()) - 6.0, -14.0), float(high.max()) + 10.0],
+        range=[min(float(low.min()) - 6.0, -15.0), float(high.max()) + 14.0],
     )
-    return style_plotly_fig(fig, "Weekly RCT Novelty Decay (+36.6% to −0.03% by Week 8)", height=420)
+    return style_plotly_fig(fig, "Weekly RCT Novelty Decay (+36.6% to −0.03% by W8)", height=435)
 
 
 def chart_experiment_city_forest(city_df: pd.DataFrame) -> go.Figure:
@@ -232,7 +232,7 @@ def chart_city_opportunity_matrix(city_df: pd.DataFrame) -> go.Figure:
         "Bengaluru": "bottom center",
         "Mumbai": "top center",
         "Gurugram": "top right",
-        "Hyderabad": "bottom left",
+        "Hyderabad": "bottom right",
     }
     text_positions = [pos_map.get(c, "top center") for c in city_df["city"]]
     colors = [PALETTE["green"] if v > -10 else PALETTE["amber"] if v > -25 else PALETTE["red"] for v in city_df["night_cm_per_order_primary"]]
@@ -260,12 +260,12 @@ def chart_city_opportunity_matrix(city_df: pd.DataFrame) -> go.Figure:
         )
     )
     fig.add_hline(y=0, line_dash="dash", line_color=PALETTE["green"], line_width=1.8, annotation_text="Break-Even CM = ₹0", annotation_position="top left")
-    fig.add_vline(x=39.1, line_dash="dot", line_color=PALETTE["blue"], line_width=1.8, annotation_text="39.1/night BE (@ ₹25 fee)", annotation_position="bottom left")
-    fig.add_annotation(x=45.5, y=12.5, text="SCALE ZONE (@ ₹25)", showarrow=False, **_callout_style(PALETTE["green"]))
-    fig.add_annotation(x=24.0, y=-12.0, text="CONSOLIDATE / PAUSE", showarrow=False, **_callout_style(PALETTE["red"]))
-    fig.update_xaxes(title_text="Night Orders per Store-Night", range=[14, 51])
-    fig.update_yaxes(title_text="Night CM / Order (₹, Primary)", range=[-68, 18])
-    return style_plotly_fig(fig, "City Opportunity Matrix: Density vs. Margin", height=430)
+    fig.add_vline(x=39.1, line_dash="dot", line_color=PALETTE["blue"], line_width=1.8, annotation_text="39.1/nt BE (@ ₹25)", annotation_position="bottom left")
+    fig.add_annotation(x=44.5, y=13.0, text="SCALE (@ ₹25)", showarrow=False, **_callout_style(PALETTE["green"]))
+    fig.add_annotation(x=24.5, y=-18.0, text="CONSOLIDATE", showarrow=False, **_callout_style(PALETTE["red"]))
+    fig.update_xaxes(title_text="Night Orders per Store-Night", range=[14, 52])
+    fig.update_yaxes(title_text="Night CM / Order (₹, Primary)", range=[-68, 20])
+    return style_plotly_fig(fig, "City Opportunity Matrix: Density vs. Margin", height=440)
 
 
 def chart_hourly_cost_and_volume(hourly_df: pd.DataFrame) -> go.Figure:
@@ -360,21 +360,31 @@ def chart_scenario_comparison(scenarios_df: pd.DataFrame) -> go.Figure:
         PALETTE["green"] if v > 0 else (PALETTE["amber"] if v > -800_000 else PALETTE["red"])
         for v in vals
     ]
-    y_max = max(float(vals.max()) * 1.35, 250_000.0)
-    y_min = min(float(vals.min()) * 1.25, -250_000.0)
+    short_labels = []
+    for s_name in scenarios_df["Scenario"]:
+        if "Baseline" in s_name:
+            short_labels.append("Observed Baseline<br>(8-Week Blend)")
+        elif "Upside" in s_name:
+            short_labels.append("Upside Reform<br>(₹25 Fee + 2 Hubs)")
+        else:
+            short_labels.append("Downside Stress<br>(₹0 Fee + ₹64 Rider)")
+    y_max = max(float(vals.max()) * 1.45, 350_000.0)
+    y_min = min(float(vals.min()) * 1.35, -350_000.0)
     fig = go.Figure()
     fig.add_hrect(y0=0, y1=y_max, fillcolor="rgba(52, 211, 153, 0.08)", line_width=0, layer="below")
     fig.add_hrect(y0=y_min, y1=0, fillcolor="rgba(251, 113, 133, 0.07)", line_width=0, layer="below")
     fig.add_trace(
         go.Bar(
-            x=scenarios_df["Scenario"],
+            x=short_labels,
             y=vals,
             text=[f"₹{v:+,.0f}<br>(₹{cm:+.2f}/ord)" for v, cm in zip(vals, scenarios_df["Net CM / Order (₹)"])],
             textposition="outside",
             textfont=dict(color=PALETTE["ink"], size=11),
             marker=dict(color=colors, line=dict(color=PALETTE["ink"], width=1.4)),
+            showlegend=False,
         )
     )
     fig.add_hline(y=0, line_dash="dash", line_color=PALETTE["lime"], line_width=1.8, annotation_text="Break-Even = ₹0", annotation_position="top left")
+    fig.update_xaxes(tickangle=0)
     fig.update_yaxes(title_text="8-Week Night CM (₹)", range=[y_min, y_max])
-    return style_plotly_fig(fig, "NightShift Scenarios (Sensitivity — Not a Forecast)", height=410)
+    return style_plotly_fig(fig, "NightShift Scenarios (Sensitivity — Not a Forecast)", height=420)
