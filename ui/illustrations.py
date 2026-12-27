@@ -38,14 +38,14 @@ def render_sidebar_dispatch_doodle() -> None:
         f'<path d="M26 11 A7 7 0 1 0 34 20 A5.5 5.5 0 1 1 26 11 Z" fill="{MD["lime"]}" opacity="0.9"/>'
         f'<circle cx="44" cy="12" r="1.2" fill="{MD["cloud"]}" opacity="0.6"/>'
         f'<circle cx="54" cy="16" r="1" fill="{MD["teal"]}" opacity="0.8"/>'
-        # Mini courier scooter + crate
-        f'<g class="np-scooter-bob" transform="translate(88, 11)">'
+        # Mini courier scooter + crate (outer g holds coordinates, inner g animates cleanly)
+        f'<g transform="translate(88, 11)"><g class="np-scooter-bob">'
         f'<circle cx="6" cy="18" r="4.2" fill="none" stroke="{MD["cloud"]}" stroke-width="1.6"/>'
         f'<circle cx="24" cy="18" r="4.2" fill="none" stroke="{MD["cloud"]}" stroke-width="1.6"/>'
         f'<path d="M6 18 L12 12 L21 12 L24 18 M19 12 L17 5 L22 5" fill="none" stroke="{MD["orange"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
         f'<rect x="2" y="6" width="8" height="6" rx="1.2" fill="{MD["teal"]}" stroke="{MD["navy"]}" stroke-width="0.8"/>'
         f'<path d="M27 11 L36 9 L27 14 Z" fill="{MD["lime"]}" opacity="0.35"/>'
-        f'</g>'
+        f'</g></g>'
         # Midnight window pill
         f'<rect x="148" y="9" width="80" height="20" rx="5" fill="{MD["slate"]}" stroke="{MD["teal"]}" stroke-width="0.9"/>'
         f'<text x="188" y="22.5" text-anchor="middle" fill="{MD["cloud"]}" font-size="10" class="np-mono-svg">00:00–04:00</text>'
@@ -84,18 +84,18 @@ def render_pulse_illustration() -> None:
         f'<text x="56" y="86" text-anchor="middle" fill="{MD["muted"]}" font-size="9" class="np-mono-svg">DARK STORE</text>'
         f'</g>'
         # Grocery bag & parcel doodle near hub
-        f'<g class="np-parcel-float" transform="translate(178, 72)">'
+        f'<g transform="translate(178, 72)"><g class="np-parcel-float">'
         f'<path d="M8 10 L36 10 L40 44 L4 44 Z" fill="{MD["slate"]}" stroke="{MD["cloud"]}" stroke-width="1.5" stroke-linejoin="round"/>'
         f'<path d="M14 10 C14 1, 30 1, 30 10" fill="none" stroke="{MD["teal"]}" stroke-width="1.6"/>'
         f'<path d="M13 10 L16 3 M23 10 L26 4" stroke="{MD["lime"]}" stroke-width="1.5" stroke-linecap="round"/>'
         f'<rect x="34" y="24" width="22" height="20" rx="2" fill="{MD["navy"]}" stroke="{MD["orange"]}" stroke-width="1.5"/>'
         f'<line x1="34" y1="32" x2="56" y2="32" stroke="{MD["orange"]}" stroke-width="1.1"/>'
-        f'</g>'
+        f'</g></g>'
         # Dashed Delivery Road & Moving Scooter
         f'<path d="M150 128 Q 335 110, 520 126 T 825 122" fill="none" stroke="{MD["slate"]}" stroke-width="12" stroke-linecap="round" opacity="0.7"/>'
         f'<path d="M150 128 Q 335 110, 520 126 T 825 122" fill="none" stroke="{MD["teal"]}" stroke-width="2" class="np-route-flow"/>'
         # Animated Scooter Rider
-        f'<g class="np-scooter-bob" transform="translate(320, 74)">'
+        f'<g transform="translate(320, 74)"><g class="np-scooter-bob">'
         f'<circle cx="14" cy="40" r="8" fill="{MD["navy"]}" stroke="{MD["cloud"]}" stroke-width="2"/>'
         f'<circle cx="52" cy="40" r="8" fill="{MD["navy"]}" stroke="{MD["cloud"]}" stroke-width="2"/>'
         f'<path d="M14 40 L24 28 L42 28 L52 40 M42 28 L38 14 L46 12" fill="none" stroke="{MD["orange"]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -103,7 +103,7 @@ def render_pulse_illustration() -> None:
         f'<circle cx="31" cy="11" r="4.5" fill="{MD["cloud"]}" stroke="{MD["orange"]}" stroke-width="1.5"/>'
         f'<path d="M27 16 L24 27 L35 27" fill="none" stroke="{MD["cloud"]}" stroke-width="2" stroke-linecap="round"/>'
         f'<polygon points="50,15 80,6 80,24" fill="{MD["lime"]}" opacity="0.22"/>'
-        f'</g>'
+        f'</g></g>'
         # Clock showing 00:00-04:00 IST
         f'<g transform="translate(465, 24)">'
         f'<circle cx="28" cy="28" r="22" fill="{MD["slate"]}" stroke="{MD["cloud"]}" stroke-width="1.6"/>'
@@ -246,7 +246,7 @@ def render_experiment_illustration() -> None:
         f'<rect x="0" y="0" width="308" height="54" rx="8" fill="{MD["navy"]}" stroke="{MD["teal"]}" stroke-width="1.6"/>'
         f'<text x="12" y="21" fill="{MD["teal"]}" font-size="10.5" font-weight="bold" class="np-mono-svg">TREATMENT · ₹0 FEE (n=21,098)</text>'
         f'<text x="12" y="40" fill="{MD["cloud"]}" font-size="10.5" class="np-mono-svg">0.7467 ord/user</text>'
-        f'<text x="134" y="40" fill="{MD["lime"]}" font-size="14" class="np-hand">+14.85% lift, −33.1% CM</text>'
+        f'<text x="128" y="40" fill="{MD["lime"]}" font-size="14" class="np-hand">+14.85% lift · −33.1% CM</text>'
         f'</g>'
         # Split Path Lower: Control ₹25
         f'<path d="M288 84 C 335 120, 385 120, 434 112" fill="none" stroke="{MD["lime"]}" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowLimeC)"/>'
@@ -429,13 +429,13 @@ def render_simulator_illustration() -> None:
         f'<path d="M22 92 L22 36 L34 36" fill="none" stroke="{MD["muted"]}" stroke-width="2"/>'
         f'<polygon points="34,36 16,92 52,92" fill="{MD["lime"]}" opacity="0.12"/>'
         f'<path d="M16 92 L232 92" stroke="{MD["teal"]}" stroke-width="2" class="np-route-flow"/>'
-        f'<g class="np-scooter-bob" transform="translate(94, 48)">'
+        f'<g transform="translate(94, 48)"><g class="np-scooter-bob">'
         f'<circle cx="12" cy="34" r="7" fill="{MD["navy"]}" stroke="{MD["cloud"]}" stroke-width="1.8"/>'
         f'<circle cx="46" cy="34" r="7" fill="{MD["navy"]}" stroke="{MD["cloud"]}" stroke-width="1.8"/>'
         f'<path d="M12 34 L22 23 L38 23 L46 34 M38 23 L35 12 L42 10" fill="none" stroke="{MD["orange"]}" stroke-width="2.2" stroke-linecap="round"/>'
         f'<rect x="4" y="13" width="14" height="10" rx="2" fill="{MD["teal"]}" stroke="{MD["cloud"]}" stroke-width="1.2"/>'
         f'<polygon points="45,11 72,5 72,18" fill="{MD["lime"]}" opacity="0.25"/>'
-        f'</g>'
+        f'</g></g>'
         f'<text x="124" y="108" text-anchor="middle" fill="{MD["cloud"]}" font-size="13.5" class="np-hand">Adjust unit-economics levers</text>'
         f'</g>'
         # 2. Scenario Adjustment Levers (Center)
