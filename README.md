@@ -2,6 +2,9 @@
 
 **Experimentation-led profitability, unit-economics, and operational intelligence for Zippto's 10-minute late-night grocery launch.**
 
+**Live Interactive App:** [https://nightpulse.streamlit.app/](https://nightpulse.streamlit.app/) *(Public — opens without login)*  
+**GitHub Repository:** [https://github.com/THAKURSAHAB9910/nightpulse](https://github.com/THAKURSAHAB9910/nightpulse)
+
 > **Three-Line Competition Summary:**  
 > NightPulse audits 340,249 Zippto order rows across 16 weeks (316,981 cleaned delivered orders) in DuckDB and SQL to separate genuine late-night demand (16.89% post-launch share) from unprofitable subsidy growth (−₹24.36/order night CM vs +₹94.88 day). Analyzing the 42,000-user randomized experiment proves free delivery lifted 8-week night orders +14.85% without day cannibalization, but its lift decayed to −0.03% by Week 16 while cutting variable margin per user by −33.13%. NightPulse pairs these verified findings with a four-city opportunity matrix, NightShift scenario simulator, and tool-grounded AI research assistant to prescribe a profitable turnaround (+₹591,954 8-week night CM under ₹25 pricing and Tier-2 hub consolidation).
 
