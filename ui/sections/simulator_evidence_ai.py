@@ -22,6 +22,7 @@ from ui.charts import chart_scenario_comparison
 from ui.illustrations import (
     render_assistant_illustration,
     render_evidence_illustration,
+    render_simulator_breakeven_gauge,
     render_simulator_illustration,
 )
 from ui.theme import PALETTE, render_kpi_card, render_section_header
@@ -110,6 +111,8 @@ def render_nightshift_simulator() -> None:
         render_kpi_card("Density vs Break-Even", f"{s['orders_per_store_night']:.1f} / {s['breakeven_orders_per_store_night']:.1f}", "Simulated vs Break-even orders/store-night", PALETTE["blue"])
     with k4:
         render_kpi_card("Fixed Store Cost (8w)", f"₹{s['fixed_store_cost']:,.0f}", f"{int(s['store_nights'])} store-nights (vs {int(b['store_nights'])})", PALETTE["teal"])
+
+    render_simulator_breakeven_gauge(s["orders_per_store_night"], s["breakeven_orders_per_store_night"])
 
     st.markdown("#### Standard Strategy Benchmarks (Baseline vs. Upside Reform vs. Downside)")
     std_df = get_standard_scenarios(city=city_scope, basis=basis_choice)  # type: ignore[arg-type]

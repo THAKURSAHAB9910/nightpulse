@@ -13,7 +13,12 @@ from nightpulse.financials import (
     get_weekly_financial_trend,
 )
 from ui.charts import chart_cm_waterfall, chart_weekly_orders_and_margin
-from ui.illustrations import render_economics_illustration, render_pulse_illustration
+from ui.illustrations import (
+    render_economics_illustration,
+    render_pulse_illustration,
+    render_refund_doublecount_diagram,
+    render_timeline_ribbon,
+)
 from ui.theme import PALETTE, render_kpi_card, render_section_header
 
 
@@ -107,6 +112,7 @@ def render_pulse_overview() -> None:
 
     st.markdown("<div style='height: 0.6rem;'></div>", unsafe_allow_html=True)
 
+    render_timeline_ribbon()
     weekly = get_weekly_financial_trend()
     st.plotly_chart(chart_weekly_orders_and_margin(weekly), width="stretch")
 
@@ -189,6 +195,7 @@ def render_economics_explorer() -> None:
         ["Refund Accounting Sensitivity", "City-Level Night & Day P&L", "SQL & Source Traceability"]
     )
     with tab_sens:
+        render_refund_doublecount_diagram()
         st.markdown(
             "Avoids double-counting refunds: **Primary** applies `22%` margin to `(GMV − Refund − Discount)`, "
             "while **1P Full-Refund** deducts `100%` of unrecovered refund value (`0.22` margin + `0.78` COGS) from ex-refund revenue."

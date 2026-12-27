@@ -166,15 +166,22 @@ def inject_theme_css() -> None:
             border-bottom-color: {PALETTE['blue']} !important;
         }}
         .np-illo-card {{
-            background: linear-gradient(135deg, #101C2C 0%, #0D1726 100%);
-            border: 1px solid #1C3042;
+            background: {PALETTE['surface']};
+            border: 1px solid {PALETTE['border']};
             border-radius: 12px;
             padding: 0.45rem 0.65rem;
             margin: 0.15rem 0 0.95rem 0;
             overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }}
-        .np-illo-card svg, .np-sidebar-illo svg {{
+        .np-micro-card {{
+            background: {PALETTE['card']};
+            border: 1px solid {PALETTE['border']};
+            border-radius: 10px;
+            padding: 0.35rem 0.55rem;
+            margin: 0.35rem 0 0.75rem 0;
+            overflow: hidden;
+        }}
+        .np-illo-card svg, .np-micro-card svg, .np-sidebar-illo svg {{
             display: block;
             width: 100%;
             height: auto;
