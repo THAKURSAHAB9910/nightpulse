@@ -61,12 +61,18 @@ def render_customer_behaviour() -> None:
             x="pre_launch_tier",
             y="night_adoption_pct",
             text=pre_df["night_adoption_pct"].map(lambda v: f"{v:.1f}%"),
-            color_discrete_sequence=[PALETTE["blue"]],
         )
-        fig.update_traces(textposition="outside")
+        fig.update_traces(
+            textposition="outside",
+            textfont=dict(color=PALETTE["ink"], size=11),
+            marker=dict(
+                color=[PALETTE["subtle"], PALETTE["blue"], PALETTE["teal"], PALETTE["lime"]],
+                line=dict(color=PALETTE["ink"], width=1.2),
+            ),
+        )
         fig.update_xaxes(title_text="Pre-Launch Activity Tier (Weeks 1–8)")
-        fig.update_yaxes(title_text="Night Adoption Rate (%)")
-        st.plotly_chart(style_plotly_fig(fig, "Night Adoption by Pre-Launch Engagement Tier", height=360), width="stretch")
+        fig.update_yaxes(title_text="Night Adoption Rate (%)", range=[0, float(pre_df["night_adoption_pct"].max()) * 1.24])
+        st.plotly_chart(style_plotly_fig(fig, "Night Adoption by Pre-Launch Engagement Tier", height=370), width="stretch")
 
     t1, t2, t3 = st.tabs(["Customer Footprint Segments", "1st vs. Repeat Night Orders", "Repeat Behaviour by City & RCT Arm"])
     with t1:

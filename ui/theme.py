@@ -189,21 +189,52 @@ def inject_theme_css() -> None:
             border-bottom-color: {PALETTE['blue']} !important;
         }}
         .np-illo-card {{
-            background: {PALETTE['surface']};
-            border: 1px solid {PALETTE['border']};
-            border-radius: 12px;
-            padding: 0.48rem 0.68rem;
-            margin: 0.15rem 0 0.95rem 0;
+            background: linear-gradient(180deg, rgba(29, 21, 53, 0.96) 0%, rgba(21, 15, 38, 0.98) 100%);
+            border: 1.5px solid rgba(167, 139, 250, 0.45);
+            border-radius: 14px;
+            padding: 0.55rem 0.72rem;
+            margin: 0.2rem 0 1.05rem 0;
             overflow: hidden;
-            box-shadow: 0 10px 28px rgba(7, 4, 16, 0.45);
+            box-shadow:
+                inset 0 1px 0 rgba(244, 240, 250, 0.12),
+                0 12px 30px rgba(7, 4, 16, 0.55),
+                0 0 22px rgba(167, 139, 250, 0.14);
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+        }}
+        .np-illo-card:hover {{
+            border-color: rgba(45, 212, 191, 0.65);
+            box-shadow:
+                inset 0 1px 0 rgba(244, 240, 250, 0.18),
+                0 14px 34px rgba(7, 4, 16, 0.62),
+                0 0 26px rgba(45, 212, 191, 0.16);
         }}
         .np-micro-card {{
             background: {PALETTE['card']};
-            border: 1px solid {PALETTE['border']};
+            border: 1.25px solid rgba(45, 212, 191, 0.42);
             border-radius: 10px;
-            padding: 0.35rem 0.55rem;
-            margin: 0.35rem 0 0.75rem 0;
+            padding: 0.38rem 0.6rem;
+            margin: 0.35rem 0 0.85rem 0;
             overflow: hidden;
+            box-shadow: 0 6px 18px rgba(7, 4, 16, 0.42), 0 0 14px rgba(45, 212, 191, 0.10);
+        }}
+        [data-testid="stPlotlyChart"] {{
+            background: linear-gradient(180deg, rgba(29, 21, 53, 0.94) 0%, rgba(21, 15, 38, 0.96) 100%);
+            border: 1.5px solid rgba(167, 139, 250, 0.42);
+            border-radius: 14px;
+            padding: 0.65rem 0.75rem 0.35rem 0.75rem;
+            margin: 0.25rem 0 1rem 0;
+            box-shadow:
+                inset 0 1px 0 rgba(244, 240, 250, 0.10),
+                0 12px 30px rgba(7, 4, 16, 0.52),
+                0 0 20px rgba(167, 139, 250, 0.12);
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+        }}
+        [data-testid="stPlotlyChart"]:hover {{
+            border-color: rgba(45, 212, 191, 0.62);
+            box-shadow:
+                inset 0 1px 0 rgba(244, 240, 250, 0.16),
+                0 14px 34px rgba(7, 4, 16, 0.60),
+                0 0 24px rgba(45, 212, 191, 0.15);
         }}
         .np-illo-card svg, .np-micro-card svg, .np-sidebar-illo svg {{
             display: block;
@@ -379,30 +410,31 @@ def render_kpi_card(label: str, value: str, subtext: str, accent: str | None = N
 
 
 def style_plotly_fig(fig: go.Figure, title: str = "", height: int = 390) -> go.Figure:
-    """Apply consistent NightPulse Midnight Purple theme to any Plotly figure."""
+    """Apply consistent NightPulse Midnight Purple highlighted diagram styling to any Plotly figure."""
     fig.update_layout(
         title=dict(
-            text=title,
-            font=dict(family="Space Grotesk, sans-serif", size=15, color=PALETTE["ink"]),
+            text=f"<b>{title}</b>" if title else "",
+            font=dict(family="Space Grotesk, sans-serif", size=16, color=PALETTE["ink"]),
             x=0.01,
             xanchor="left",
         ),
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor=PALETTE["card"],
+        plot_bgcolor="rgba(21, 15, 38, 0.88)",
         font=dict(family="Inter, sans-serif", size=12, color=PALETTE["muted"]),
         height=height,
-        margin=dict(l=52, r=42, t=78 if title else 36, b=48),
+        margin=dict(l=54, r=46, t=82 if title else 38, b=50),
         legend=dict(
             orientation="h",
             yanchor="bottom",
-            y=1.01,
+            y=1.02,
             xanchor="left",
             x=0.0,
-            bgcolor="rgba(0,0,0,0)",
-            bordercolor=PALETTE["border"],
-            font=dict(color=PALETTE["muted"], size=11),
+            bgcolor="rgba(29, 21, 53, 0.75)",
+            bordercolor="rgba(167, 139, 250, 0.35)",
+            borderwidth=1,
+            font=dict(color=PALETTE["ink"], size=11),
         ),
-        xaxis=dict(gridcolor="rgba(167,139,250,0.14)", zerolinecolor=PALETTE["border"], linecolor=PALETTE["border"]),
-        yaxis=dict(gridcolor="rgba(167,139,250,0.14)", zerolinecolor=PALETTE["border"], linecolor=PALETTE["border"]),
+        xaxis=dict(gridcolor="rgba(167,139,250,0.16)", zerolinecolor=PALETTE["border"], linecolor=PALETTE["border"]),
+        yaxis=dict(gridcolor="rgba(167,139,250,0.16)", zerolinecolor=PALETTE["border"], linecolor=PALETTE["border"]),
     )
     return fig
