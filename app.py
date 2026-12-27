@@ -90,7 +90,7 @@ def main() -> None:
         st.caption(
             "**Dataset:** Zippto Night Owl v1.1 (16 weeks: 3 Aug–22 Nov 2026 IST; Night Launch: 28 Sep 2026)\n\n"
             "**Warehouse:** DuckDB + Parquet\n\n"
-            "**Author:** Vishesh Tomar (`thakursahab9910`)"
+            "**Author:** Vishesh Tomar"
         )
 
     NAV_ITEMS[selected]()

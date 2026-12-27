@@ -1,6 +1,6 @@
 # NightPulse — Feasibility & Methodology Report
 
-**Prepared for:** Vishesh Tomar (`thakursahab9910`)  
+**Prepared by:** Vishesh Tomar  
 **Dataset:** Zippto Night Owl v1.1 (`zippto_night_owl_v1.1.zip`)  
 **Challenge Spec:** `zippto_12_questions.txt` / `questions.md`  
 **Audit Date:** 27 December 2026  
