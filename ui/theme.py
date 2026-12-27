@@ -1,4 +1,4 @@
-"""NightPulse visual identity, custom CSS, and Plotly styling helpers."""
+"""NightPulse visual identity, dark-purple theme, animations, and Plotly styling helpers."""
 
 from __future__ import annotations
 
@@ -7,23 +7,25 @@ import plotly.graph_objects as go
 import streamlit as st
 
 PALETTE = {
-    "bg": "#0B0F14",
-    "surface": "#121821",
-    "card": "#171F2B",
-    "border": "#263242",
-    "ink": "#F3EFEA",
-    "muted": "#B4AEA6",
-    "subtle": "#7D8896",
-    "blue": "#38BDF8",
-    "teal": "#14B8A6",
-    "amber": "#F59E0B",
-    "red": "#EF4444",
-    "green": "#10B981",
+    "bg": "#0E091A",
+    "surface": "#150F26",
+    "card": "#1D1535",
+    "border": "#312554",
+    "ink": "#F4F0FA",
+    "muted": "#BDB2D6",
+    "subtle": "#8D7FB0",
+    "blue": "#A78BFA",
+    "teal": "#2DD4BF",
+    "amber": "#FBBF24",
+    "red": "#FB7185",
+    "green": "#34D399",
+    "lime": "#D6F36A",
+    "orange": "#FF754A",
 }
 
 
 def inject_theme_css() -> None:
-    """Inject NightPulse editorial graphite styling and responsive layout rules."""
+    """Inject NightPulse Midnight Purple editorial styling and animation keyframes."""
     st.markdown(
         f"""
         <style>
@@ -35,6 +37,9 @@ def inject_theme_css() -> None:
         }}
         .stApp {{
             background-color: {PALETTE['bg']};
+            background-image:
+                radial-gradient(ellipse 68% 42% at 15% 0%, rgba(168, 85, 247, 0.16), transparent 65%),
+                radial-gradient(ellipse 52% 35% at 88% 8%, rgba(45, 212, 191, 0.09), transparent 60%);
         }}
         section[data-testid="stSidebar"] {{
             background-color: {PALETTE['surface']};
@@ -55,9 +60,9 @@ def inject_theme_css() -> None:
         }}
         .np-brand-title {{
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.35rem;
+            font-size: 1.38rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.09em;
             color: {PALETTE['ink']};
         }}
         .np-brand-tag {{
@@ -68,15 +73,26 @@ def inject_theme_css() -> None:
         .np-section-header {{
             padding-bottom: 0.65rem;
             border-bottom: 1px solid {PALETTE['border']};
-            margin-bottom: 1.1rem;
+            margin-bottom: 1.05rem;
         }}
         .np-kicker {{
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
             font-size: 0.72rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.12em;
             color: {PALETTE['teal']};
             margin-bottom: 0.25rem;
+        }}
+        .np-kicker-dot {{
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: {PALETTE['lime']};
+            display: inline-block;
+            box-shadow: 0 0 8px {PALETTE['lime']};
         }}
         .np-title {{
             font-family: 'Space Grotesk', sans-serif;
@@ -97,6 +113,12 @@ def inject_theme_css() -> None:
             border-radius: 10px;
             padding: 0.95rem 1.05rem;
             height: 100%;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }}
+        .np-kpi:hover {{
+            transform: translateY(-2px);
+            border-color: {PALETTE['blue']};
+            box-shadow: 0 8px 22px rgba(168, 85, 247, 0.16);
         }}
         .np-kpi-label {{
             font-size: 0.75rem;
@@ -118,7 +140,7 @@ def inject_theme_css() -> None:
             margin-top: 0.3rem;
         }}
         .np-callout {{
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(20, 184, 166, 0.06));
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.12), rgba(45, 212, 191, 0.07));
             border: 1px solid {PALETTE['border']};
             border-left: 4px solid {PALETTE['blue']};
             border-radius: 8px;
@@ -126,24 +148,24 @@ def inject_theme_css() -> None:
             margin-bottom: 1.1rem;
         }}
         .np-callout-amber {{
-            background: rgba(245, 158, 11, 0.08);
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            background: rgba(251, 191, 36, 0.09);
+            border: 1px solid rgba(251, 191, 36, 0.35);
             border-left: 4px solid {PALETTE['amber']};
             border-radius: 8px;
             padding: 0.85rem 1.05rem;
             margin-bottom: 1rem;
         }}
         .np-callout-red {{
-            background: rgba(239, 68, 68, 0.08);
-            border: 1px solid rgba(239, 68, 68, 0.35);
+            background: rgba(251, 113, 133, 0.10);
+            border: 1px solid rgba(251, 113, 133, 0.35);
             border-left: 4px solid {PALETTE['red']};
             border-radius: 8px;
             padding: 0.85rem 1.05rem;
             margin-bottom: 1rem;
         }}
         .np-callout-green {{
-            background: rgba(16, 185, 129, 0.08);
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            background: rgba(52, 211, 153, 0.09);
+            border: 1px solid rgba(52, 211, 153, 0.35);
             border-left: 4px solid {PALETTE['green']};
             border-radius: 8px;
             padding: 0.85rem 1.05rem;
@@ -159,6 +181,7 @@ def inject_theme_css() -> None:
             border-radius: 6px 6px 0 0;
             color: {PALETTE['muted']};
             padding: 0.45rem 0.9rem;
+            transition: background-color 0.18s ease, color 0.18s ease;
         }}
         .stTabs [aria-selected="true"] {{
             background-color: {PALETTE['card']} !important;
@@ -169,9 +192,10 @@ def inject_theme_css() -> None:
             background: {PALETTE['surface']};
             border: 1px solid {PALETTE['border']};
             border-radius: 12px;
-            padding: 0.45rem 0.65rem;
+            padding: 0.48rem 0.68rem;
             margin: 0.15rem 0 0.95rem 0;
             overflow: hidden;
+            box-shadow: 0 10px 28px rgba(7, 4, 16, 0.45);
         }}
         .np-micro-card {{
             background: {PALETTE['card']};
@@ -196,39 +220,123 @@ def inject_theme_css() -> None:
         .np-mono-svg {{
             font-family: 'JetBrains Mono', monospace;
         }}
+
+        /* Animated Editorial Storytelling System */
         @media (prefers-reduced-motion: no-preference) {{
+            .np-section-header, .np-illo-card, .np-callout, .np-callout-amber, .np-kpi {{
+                animation: npFadeSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }}
+            .np-kicker-dot {{
+                animation: npBeaconPulse 2.4s ease-in-out infinite;
+            }}
             .np-route-flow {{
-                stroke-dasharray: 7 6;
-                animation: npDashFlow 14s linear infinite;
+                stroke-dasharray: 8 6;
+                animation: npDashFlow 10s linear infinite;
+            }}
+            .np-route-flow-fast {{
+                stroke-dasharray: 6 5;
+                animation: npDashFlow 6.5s linear infinite;
+            }}
+            .np-route-flow-reverse {{
+                stroke-dasharray: 6 6;
+                animation: npDashFlowReverse 9s linear infinite;
             }}
             .np-route-flow-slow {{
-                stroke-dasharray: 5 6;
-                animation: npDashFlow 22s linear infinite;
+                stroke-dasharray: 5 7;
+                animation: npDashFlow 18s linear infinite;
             }}
             .np-scooter-bob {{
-                animation: npScooterBob 3.6s ease-in-out infinite;
+                animation: npScooterBob 2.8s ease-in-out infinite;
+            }}
+            .np-scooter-cruise {{
+                animation: npScooterCruise 6.8s ease-in-out infinite;
             }}
             .np-beacon-pulse {{
-                animation: npBeaconPulse 3.2s ease-in-out infinite;
+                animation: npBeaconPulse 2.6s ease-in-out infinite;
+            }}
+            .np-beacon-pulse-alt {{
+                animation: npBeaconPulse 2.6s ease-in-out 1.3s infinite;
             }}
             .np-parcel-float {{
-                animation: npParcelFloat 4.4s ease-in-out infinite;
+                animation: npParcelFloat 3.6s ease-in-out infinite;
+            }}
+            .np-clock-sweep {{
+                transform-box: fill-box;
+                transform-origin: 50% 90%;
+                animation: npClockSweep 8s linear infinite;
+            }}
+            .np-seesaw-tilt {{
+                transform-box: fill-box;
+                transform-origin: 50% 50%;
+                animation: npSeesawTilt 4.8s ease-in-out infinite;
+            }}
+            .np-magnifier-scan {{
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: npMagnifierScan 4.5s ease-in-out infinite;
+            }}
+            .np-line-draw {{
+                stroke-dasharray: 320;
+                stroke-dashoffset: 320;
+                animation: npStrokeDraw 2.2s ease-out forwards;
+            }}
+            .np-circle-draw {{
+                stroke-dasharray: 380;
+                stroke-dashoffset: 380;
+                animation: npStrokeDraw 2.4s ease-out 0.35s forwards;
+            }}
+            .np-node-pop {{
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: npNodePulseScale 3.2s ease-in-out infinite;
             }}
         }}
+        @keyframes npFadeSlideIn {{
+            from {{ opacity: 0; transform: translateY(8px); }}
+            to {{ opacity: 1; transform: translateY(0); }}
+        }}
         @keyframes npDashFlow {{
-            to {{ stroke-dashoffset: -130; }}
+            to {{ stroke-dashoffset: -140; }}
+        }}
+        @keyframes npDashFlowReverse {{
+            to {{ stroke-dashoffset: 140; }}
         }}
         @keyframes npScooterBob {{
             0%, 100% {{ transform: translateY(0px); }}
             50% {{ transform: translateY(-2.5px); }}
         }}
+        @keyframes npScooterCruise {{
+            0%, 100% {{ transform: translate(0px, 0px); }}
+            25% {{ transform: translate(18px, -2px); }}
+            50% {{ transform: translate(34px, 0.5px); }}
+            75% {{ transform: translate(16px, -2px); }}
+        }}
         @keyframes npBeaconPulse {{
-            0%, 100% {{ opacity: 0.45; }}
+            0%, 100% {{ opacity: 0.42; }}
             50% {{ opacity: 1.0; }}
         }}
         @keyframes npParcelFloat {{
             0%, 100% {{ transform: translateY(0px); }}
-            50% {{ transform: translateY(-3px); }}
+            50% {{ transform: translateY(-3.5px); }}
+        }}
+        @keyframes npClockSweep {{
+            from {{ transform: rotate(0deg); }}
+            to {{ transform: rotate(360deg); }}
+        }}
+        @keyframes npSeesawTilt {{
+            0%, 100% {{ transform: rotate(-2.5deg); }}
+            50% {{ transform: rotate(3.5deg); }}
+        }}
+        @keyframes npMagnifierScan {{
+            0%, 100% {{ transform: translate(0px, 0px); }}
+            50% {{ transform: translate(-18px, 6px); }}
+        }}
+        @keyframes npStrokeDraw {{
+            to {{ stroke-dashoffset: 0; }}
+        }}
+        @keyframes npNodePulseScale {{
+            0%, 100% {{ transform: scale(1); opacity: 0.85; }}
+            50% {{ transform: scale(1.22); opacity: 1; }}
         }}
         @media (max-width: 768px) {{
             .np-illo-card {{
@@ -242,11 +350,11 @@ def inject_theme_css() -> None:
 
 
 def render_section_header(kicker: str, title: str, subtitle: str) -> None:
-    """Render an editorial section header."""
+    """Render an editorial section header with a subtle midnight pulse indicator."""
     st.markdown(
         f"""
         <div class="np-section-header">
-            <div class="np-kicker">{html.escape(kicker)}</div>
+            <div class="np-kicker"><span class="np-kicker-dot"></span>{html.escape(kicker)}</div>
             <h1 class="np-title">{html.escape(title)}</h1>
             <div class="np-subtitle">{html.escape(subtitle)}</div>
         </div>
@@ -271,7 +379,7 @@ def render_kpi_card(label: str, value: str, subtext: str, accent: str | None = N
 
 
 def style_plotly_fig(fig: go.Figure, title: str = "", height: int = 390) -> go.Figure:
-    """Apply consistent NightPulse graphite theme to any Plotly figure."""
+    """Apply consistent NightPulse Midnight Purple theme to any Plotly figure."""
     fig.update_layout(
         title=dict(
             text=title,
@@ -294,7 +402,7 @@ def style_plotly_fig(fig: go.Figure, title: str = "", height: int = 390) -> go.F
             bordercolor=PALETTE["border"],
             font=dict(color=PALETTE["muted"], size=11),
         ),
-        xaxis=dict(gridcolor="rgba(38,50,66,0.55)", zerolinecolor=PALETTE["border"], linecolor=PALETTE["border"]),
-        yaxis=dict(gridcolor="rgba(38,50,66,0.55)", zerolinecolor=PALETTE["border"], linecolor=PALETTE["border"]),
+        xaxis=dict(gridcolor="rgba(167,139,250,0.14)", zerolinecolor=PALETTE["border"], linecolor=PALETTE["border"]),
+        yaxis=dict(gridcolor="rgba(167,139,250,0.14)", zerolinecolor=PALETTE["border"], linecolor=PALETTE["border"]),
     )
     return fig

@@ -84,7 +84,7 @@ def chart_experiment_lift_and_decay(weekly_df: pd.DataFrame) -> go.Figure:
             x=list(x) + list(x[::-1]),
             y=list(high) + list(low[::-1]),
             fill="toself",
-            fillcolor="rgba(56, 189, 248, 0.16)",
+            fillcolor="rgba(167, 139, 250, 0.18)",
             line=dict(color="rgba(0,0,0,0)"),
             name="95% Confidence Band",
             hoverinfo="skip",
