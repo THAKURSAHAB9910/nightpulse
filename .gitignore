@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python caches & testing
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Raw private/competition data & generated binaries
+# NOTE: Keep raw CSV/ZIP out of public git commits unless redistribution is permitted.
+data/raw/
+data/cleaned/
+data/warehouse/
+outputs/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.zip
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+# NightPulse — Final Recruiter Audit & Mock Interview Guide
+
+## Part A: Critical Self-Audit (11 Recruiter Dimensions)
+
+| Criterion | Verified Evidence in Repository | Identified Watchout / Mitigation |
+|---|---|---|
+| 1. Business Relevance | Directly resolves CFO vs Growth tension with quantified city-by-city action plan (`Bengaluru` scale at ₹25 fee, `Mumbai` optimize, `Gurugram`/`Hyderabad` consolidate). | Explicitly separates descriptive findings from RCT causality and scenario assumptions. |
+| 2. Analytical Correctness | Audited all `340,249` rows -> `316,981` delivered orders; handled `2,569` hidden cross-system/spelling duplicates and `4,303` boundary-crossing `+6h` refund lags. | Sensitivity table documents Primary (`22%` Net-GMV), 1P Full-Refund (`-100%`), and Ex-Refund bases without double-counting. |
+| 3. Statistical Reasoning | Full 42,000-user ITT preserving `~78.6%` zero-order users; Welch t-tests, Delta-method 95% CIs, Mann-Whitney checks, balance SMDs, Holm-Bonferroni & BH-FDR adjustments. | Clearly highlights Week-16 novelty decay (`-0.03%`, $p=0.994$) instead of stopping at the 8-week headline (`+14.85%`). |
+| 4. SQL Quality | Clean CTE-structured DuckDB SQL in `sql/01_clean_pipeline.sql` and `sql/02_answer_12_questions.sql`, including `stores CROSS JOIN calendar` zero-order guard. | Verified 100% numeric parity between SQL queries and Python tests. |
+| 5. Applied Data Science | Pragmatic method selection (RCT heterogeneity, profit decomposition, transparent sensitivity-checked City Matrix, scenario modeling) with zero gratuitous ML bloat. | Avoids building an unvalidated time-series ML forecast on an 8-week post-launch span. |
+| 6. GenAI Grounding | 8 controlled analytical tool interfaces, OpenAI function calling + offline deterministic fallback, mandatory 5-part citations, 42-question eval (`100%` pass). | Live OpenAI latency/behavior depends on user-supplied `OPENAI_API_KEY`; mocked integration test verifies tool loop. |
+| 7. Software Engineering | Modular `src/nightpulse/` package, type hints, central `config.py`, logging, 16 Pytest unit/integration/regression tests, GitHub Actions CI. | Raw data excluded from git via `.gitignore`; auto-bootstraps cleanly from public competition ZIP. |
+| 8. Visual Quality | Custom graphite/warm-neutral palette, restrained blue/teal/amber/red/green semantics, interactive Plotly waterfalls, forest plots, decay bands, quadrant matrix. | Verified live rendering across all 9 pages via headless `AppTest` and real browser inspection. |
+| 9. Reproducibility | Single command (`python scripts/build_warehouse.py`) builds DuckDB/Parquet from scratch; `pytest` verifies all invariants. | Pinned compatible package bounds in `requirements.txt`. |
+| 10. Technical Documentation | Complete suite: `FEASIBILITY_AND_METHODOLOGY_REPORT.md`, `DATA_DICTIONARY.md`, `DATA_QUALITY_REPORT.md`, `DATA_LINEAGE.md`, `METHODOLOGY.md`, `GENAI_EVAL_REPORT.md`, `CFO_REPORT.md`. | Every claim cross-checked against actual script/test outputs. |
+| 11. Deployment Quality | Streamlit public app opens without login; `.streamlit/config.toml` configured; automated warehouse bootstrapper ready for Streamlit Community Cloud. | Remote GitHub push and cloud deployment require explicit user confirmation before publishing. |
+
+---
+
+## Part B: Mock Technical & Executive Interview (Grounded in NightPulse Implementation)
+
+**Q1 (Data Engineering): "Why did `df.drop_duplicates()` miss more than two-thirds of your duplicate orders?"**  
+**Answer:** Exact string matching only caught `1,133` duplicates out of `3,702`. The remaining `2,569` duplicate `order_id`s were `1,547` cross-system pairs (`app` in IST vs `legacy_pos` in UTC `Z`) and `1,022` pairs with raw `city` spelling variations (`bengaluru `, `Bangalore`, `BLR`). By normalizing `created_at` to naive IST (`+05:30`) and standardizing cities before deduplicating on `order_id`, we eliminated all `3,702` duplicates while programmatically verifying **0 field conflicts** across all 13 remaining attributes.
+
+**Q2 (SQL & Cost Accounting): "How did you guarantee zero-order store-nights were not dropped in Q6 and Q7?"**  
+**Answer:** Computing `2300 / COUNT(*)` inside a `GROUP BY store_id, order_date` over `orders` silently omits any store-night with zero orders. Instead, `store_night_grid` performs a `CROSS JOIN` between `raw_stores WHERE night_enabled = TRUE` (`16` stores) and `generate_series('2026-09-28', max_date, '1 day')` (`56` nights = `896` store-nights), left-joins delivered night orders, and subtracts `SUM(store_night_cost_inr)` (`₹2,060,800`) from `SUM(cm_var)` before dividing by delivered orders. Even though all `896` observed store-nights had `>= 10` orders, our synthetic DuckDB test (`test_zero_order_store_nights_included_in_grid_allocation`) proves a `0`-order store-night still adds `₹2,300` to the numerator.
+
+**Q3 (Financial Modeling): "How did you handle refunds without double-counting?"**  
+**Answer:** First, we linked all `10,005` `-R` refund rows back to their parent `DELIVERED` order (`order_id`), fixing the exact `+6:00:00` refund timestamp lag that would otherwise misclassify `4,303` refunds across night/day boundaries and `33` across launch. Second, `cost_sheet.json` specifies `22%` margin on `(GMV - discount) + delivery fee`. On our **Primary Net-GMV Basis**, refunds reduce the commissionable GMV base (`0.22 * (GMV - Refund - Discount)`), costing `0.22 * Refund`. On our **1P Full-Refund Sensitivity**, Zippto bears `100%` of unrecovered perishable value (`0.22` margin + `0.78` COGS) from ex-refund revenue—never `1.22 * Refund`. Both bases agree: night loses money overall (`-₹24.36` vs `-₹34.44`) and Hyderabad is worst (`-₹54.67` vs `-₹63.64`).
+
+**Q4 (Experimentation): "Growth says free delivery lifted orders +14.85% with p = 1.66e-10. Why do you recommend ending it?"**  
+**Answer:** Statistical significance is not business viability. Three facts overturn Growth's pitch: (1) **Novelty decay** — weekly lift plunged from `+36.57%` in Week 9 to `-0.03%` (`p = 0.994`) in Week 16, refuting durable habit creation; (2) **Margin destruction** — waiving the `₹25` delivery fee lowered variable CM/user by **−33.13%** (`-₹12.73/user`, `p = 7.3e-54`); and (3) **Control economics** — Control users paying `₹25` generate `+₹59.13` variable CM/order, dropping store break-even from `66.8` to `38.9` orders/night so Bengaluru (`44.95/night`) becomes profitable immediately.
+
+**Q5 (GenAI Engineering): "How do you prevent LLM hallucinations on financial figures?"**  
+**Answer:** NightPulse uses an inversion-of-control tool architecture (`ai_assistant.py`): the assistant never queries raw CSVs with free-form Python or predicts numbers from memory. All numerical claims must flow through 8 typed DuckDB-backed functions (`get_metric`, `compare_city_performance`, `get_experiment_result`, `get_cost_decomposition`, `get_customer_analysis`, `run_scenario`, `get_metric_definition`, `generate_management_summary`), paired with pre-routing guardrails that abstain on missing dimensions (SKUs, competitors, weather, 2027 forecasts). Across our 42-question evaluation suite (`evals/eval_questions.json`), the engine achieved `100%` on numerical grounding, tool selection, citation completeness, and abstention.
